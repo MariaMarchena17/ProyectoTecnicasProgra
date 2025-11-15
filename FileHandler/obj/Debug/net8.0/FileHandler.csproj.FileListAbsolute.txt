@@ -1,0 +1,12 @@
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.AssemblyInfoInputs.cache
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.AssemblyInfo.cs
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.csproj.CoreCompileInputs.cache
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.sourcelink.json
+C:\Users\Maria\source\repos\Login\FileHandler\bin\Debug\net8.0\FileHandler.deps.json
+C:\Users\Maria\source\repos\Login\FileHandler\bin\Debug\net8.0\FileHandler.dll
+C:\Users\Maria\source\repos\Login\FileHandler\bin\Debug\net8.0\FileHandler.pdb
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.dll
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\refint\FileHandler.dll
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\FileHandler.pdb
+C:\Users\Maria\source\repos\Login\FileHandler\obj\Debug\net8.0\ref\FileHandler.dll
