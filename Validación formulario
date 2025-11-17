@@ -1,0 +1,75 @@
+using System;
+using System.Text.RegularExpressions;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Solicitar y validar el nombre
+            Console.WriteLine("Ingrese su nombre (solo letras):");
+            string nombre = Console.ReadLine();
+            while (string.IsNullOrEmpty(nombre) || !Regex.IsMatch(nombre, @"^[a-zA-Z]+$"))
+            {
+                Console.WriteLine("Nombre inválido. Ingrese solo letras.");
+                nombre = Console.ReadLine();
+            }
+
+            // Solicitar y validar el correo electrónico
+            string correo;
+            bool correoValido = false;
+            do
+            {
+                Console.WriteLine("Ingrese su correo electrónico:");
+                correo = Console.ReadLine().Trim();  // Eliminar posibles espacios
+
+                // Validar que el correo tenga un formato correcto
+                if (string.IsNullOrEmpty(correo) || !Regex.IsMatch(correo, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                {
+                    Console.WriteLine("Correo inválido. Ingrese un correo electrónico válido.");
+                }
+                else
+                {
+                    correoValido = true;  // Si pasa la validación, marcar como válido
+                }
+            } while (!correoValido);
+
+            // Solicitar y validar la contraseña
+            Console.WriteLine("Ingrese su contraseña (mínimo 8 caracteres):");
+            string contrasena = Console.ReadLine();
+            while (string.IsNullOrEmpty(contrasena) || contrasena.Length < 8)
+            {
+                Console.WriteLine("Contraseña inválida. Debe tener al menos 8 caracteres.");
+                contrasena = Console.ReadLine();
+            }
+
+            // Solicitar y validar la confirmación de la contraseña
+            Console.WriteLine("Confirme su contraseña:");
+            string confirmarContrasena = Console.ReadLine();
+            while (contrasena != confirmarContrasena)
+            {
+                Console.WriteLine("Las contraseñas no coinciden. Intente de nuevo.");
+                confirmarContrasena = Console.ReadLine();
+            }
+
+            // Solicitar y validar el número de teléfono
+            Console.WriteLine("Ingrese su número de teléfono (8 dígitos):");
+            string telefono = Console.ReadLine();
+            while (string.IsNullOrEmpty(telefono) || !Regex.IsMatch(telefono, @"^\d{8}$"))
+            {
+                Console.WriteLine("Número inválido. Ingrese un número de teléfono válido con 8 dígitos.");
+                telefono = Console.ReadLine();
+            }
+
+            // Mostrar los datos ingresados
+            Console.WriteLine("\nFormulario de registro completo:");
+            Console.WriteLine($"Nombre: {nombre}");
+            Console.WriteLine($"Correo: {correo}");
+            Console.WriteLine($"Contraseña: {new string('*', contrasena.Length)}"); // Ocultar la contraseña al mostrarla
+            Console.WriteLine($"Teléfono: {telefono}");
+
+            Console.WriteLine("\n¡Registro completado exitosamente!");
+        }
+    }
+}
