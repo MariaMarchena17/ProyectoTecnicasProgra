@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        // Definir una clase para el producto
+        public class Product
+        {
+            public string Nombre { get; set; }
+            public decimal Precio { get; set; }
+
+            // Constructor con validación para el campo 'Nombre'
+            public Product(string nombre, decimal precio)
+            {
+                if (string.IsNullOrEmpty(nombre))
+                    throw new ArgumentException("El nombre del producto no puede ser nulo o vacío.", nameof(nombre));
+
+                Nombre = nombre;
+                Precio = precio;
+            }
+        }
+
+        // Definir una clase para el carrito
+        public class CartItem
+        {
+            public string Nombre { get; set; }
+            public decimal Precio { get; set; }
+            public int Cantidad { get; set; }
+
+            // Constructor con validación para el campo 'Nombre'
+            public CartItem(string nombre, decimal precio, int cantidad)
+            {
+                if (string.IsNullOrEmpty(nombre))
+                    throw new ArgumentException("El nombre del producto en el carrito no puede ser nulo o vacío.", nameof(nombre));
+
+                Nombre = nombre;
+                Precio = precio;
+                Cantidad = cantidad;
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            // Lista de productos disponibles (ahora con 7 productos)
+            List<Product> productos = new List<Product>
+            {
+                new Product("Producto 1", 5000),   // Precio en colones
+                new Product("Producto 2", 4500),   // Precio en colones
+                new Product("Producto 3", 6000),   // Precio en colones
+                new Product("Producto 4", 7000),   // Precio en colones
+                new Product("Producto 5", 3000),   // Precio en colones
+                new Product("Producto 6", 5500),   // Precio en colones
+                new Product("Producto 7", 8000)    // Precio en colones
+            };
+
+            // Carrito de compras
+            List<CartItem> carrito = new List<CartItem>();
+
+            // Mostrar productos disponibles
+            Console.WriteLine("Productos disponibles:");
+            for (int i = 0; i < productos.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {productos[i].Nombre} - ¢{productos[i].Precio}");
+            }
+
+            // Agregar productos al carrito
+            while (true)
+            {
+                Console.WriteLine("\nIngrese el número del producto que desea agregar al carrito (o '0' para finalizar):");
+                string input = Console.ReadLine();
+                int productoSeleccionado;
+
+                if (int.TryParse(input, out productoSeleccionado) && productoSeleccionado >= 1 && productoSeleccionado <= productos.Count)
+                {
+                    var producto = productos[productoSeleccionado - 1];
+                    var itemEnCarrito = carrito.Find(item => item.Nombre == producto.Nombre);
+
+                    if (itemEnCarrito != null)
+                    {
+                        itemEnCarrito.Cantidad++;
+                    }
+                    else
+                    {
+                        carrito.Add(new CartItem(producto.Nombre, producto.Precio, 1));
+                    }
+
+                    Console.WriteLine($"{producto.Nombre} agregado al carrito.");
+                }
+                else if (productoSeleccionado == 0)
+                {
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Selección inválida. Intente de nuevo.");
+                }
+            }
+
+            // Mostrar el carrito de compras
+            Console.WriteLine("\nCarrito de compras:");
+            decimal total = 0;
+            foreach (var item in carrito)
+            {
+                decimal subtotal = item.Precio * item.Cantidad;
+                Console.WriteLine($"{item.Nombre} x {item.Cantidad} - ¢{subtotal}");
+                total += subtotal;
+            }
+
+            // Mostrar el total
+            Console.WriteLine($"Total: ¢{total}");
+            Console.WriteLine("Gracias por su compra!");
+        }
+    }
+}
