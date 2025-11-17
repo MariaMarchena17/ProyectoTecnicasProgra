@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        // Clase para representar los productos
+        public class Product
+        {
+            public string ProductName { get; set; }
+            public string Producer { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+            public Measure Measure { get; set; }
+        }
+
+        // Enum para las unidades de medida
+        public enum Measure
+        {
+            Units,
+            Kilograms,
+            Liters
+        }
+
+        // Clase para representar el carrito de compras
+        public class CartItem
+        {
+            public string ProductName { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+        }
+
+        // Clase para la factura
+        public class Invoice
+        {
+            public List<CartItem> Products { get; set; }
+            public decimal Total { get; set; }
+            public decimal Taxes { get; set; }
+            public DateTime Date { get; set; }
+            public string CustomerName { get; set; }
+            public string CustomerEmail { get; set; }
+        }
+
+        // Clase para el servicio de generación de factura
+        public class InvoiceService
+        {
+            // Método para crear la factura
+            public Invoice GenerateInvoice(List<CartItem> carrito, string customerName, string customerEmail, decimal taxPercentage)
+            {
+                decimal total = 0;
+                foreach (var item in carrito)
+                {
+                    total += item.Price * item.Quantity;
+                }
+
+                // Calcular los impuestos (por ejemplo, 10%)
+                decimal taxes = (total * taxPercentage) / 100;
+                total += taxes;
+
+                // Crear la factura
+                var invoice = new Invoice
+                {
+                    Products = carrito,
+                    Total = total,
+                    Taxes = taxes,
+                    Date = DateTime.Now,
+                    CustomerName = customerName,
+                    CustomerEmail = customerEmail
+                };
+
+                return invoice;
+            }
+        }
+
+        // Función principal
+        static void Main(string[] args)
+        {
+            // Datos del cliente
+            string customerName = "Carlos Pérez";
+            string customerEmail = "carlos.perez@example.com";
+
+            // Carrito de compras (ejemplo)
+            var carrito = new List<CartItem>
+            {
+                new CartItem { ProductName = "Sandias", Price = 5000, Quantity = 2 },
+                new CartItem { ProductName = "Tomate", Price = 1000, Quantity = 4 },
+                new CartItem { ProductName = "Fresco de frutas", Price = 1500, Quantity = 2 }
+            };
+
+            // Creamos el servicio de la factura
+            var invoiceService = new InvoiceService();
+
+            // Generar la factura
+            var invoice = invoiceService.GenerateInvoice(carrito, customerName, customerEmail, 10); // 10% de impuestos
+
+            // Mostrar la factura
+            DisplayInvoice(invoice);
+        }
+
+        // Función para mostrar la factura
+        static void DisplayInvoice(Invoice invoice)
+        {
+            Console.WriteLine("Factura Generada:");
+            Console.WriteLine($"Fecha: {invoice.Date}");
+            Console.WriteLine($"Cliente: {invoice.CustomerName} ({invoice.CustomerEmail})");
+            Console.WriteLine("\nProductos:");
+
+            // Mostrar los productos
+            foreach (var item in invoice.Products)
+            {
+                Console.WriteLine($"{item.ProductName} x {item.Quantity} - ¢{item.Price * item.Quantity}");
+            }
+
+            // Mostrar impuestos y total
+            Console.WriteLine($"\nImpuestos: ¢{invoice.Taxes}");
+            Console.WriteLine($"Total a pagar: ¢{invoice.Total}");
+        }
+    }
+}
